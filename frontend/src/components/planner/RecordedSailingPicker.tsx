@@ -17,7 +17,9 @@ export function RecordedSailingPicker({
   onChoose: (etd: string) => void;
 }) {
   const [rows, setRows] = useState<Sailing[]>([]);
-  const [status, setStatus] = useState("Loading recorded sailings…");
+  const [status, setStatus] = useState("Loading recorded sailings...");
+  const [selectedId, setSelectedId] = useState("");
+
   useEffect(() => {
     const controller = new AbortController();
     const timer = setTimeout(() => {
@@ -70,21 +72,35 @@ export function RecordedSailingPicker({
       clearTimeout(timer);
     };
   }, []);
+
   return (
     <div className="space-y-2">
-      <label htmlFor="recorded-sailing" className="text-sm font-medium">
+      <label htmlFor="recorded-sailing" className="text-sm font-medium leading-none">
         Copy a recorded sailing time
       </label>
       <Select
-        value={null}
+        value={selectedId}
         disabled={!rows.length}
+        items={rows.map((r) => ({ value: r.id, label: r.label }))}
         onValueChange={(value) => {
-          const row = rows.find((row) => row.id === value);
+          if (!value) return;
+          const row = rows.find((r) => r.id === value);
+          setSelectedId(value);
           if (row) onChoose(row.etd);
         }}
       >
         <SelectTrigger id="recorded-sailing" className="w-full">
-          <SelectValue placeholder="Choose a recorded sailing (optional)" />
+          <SelectValue
+            placeholder={
+              rows.length ? "Choose a recorded sailing (optional)" : status
+            }
+          >
+            {(val: string | null) => {
+              if (!val) return null;
+              const row = rows.find((r) => r.id === val);
+              return row ? row.label : val;
+            }}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {rows.map((row) => (
@@ -94,8 +110,9 @@ export function RecordedSailingPicker({
           ))}
         </SelectContent>
       </Select>
-      <p className="text-xs text-muted-foreground">
-        {status} This copies only the clock time. Confirm the route terminal and select cargo separately.
+      <p role="status" aria-live="polite" className="text-xs text-muted-foreground">
+        {status} This copies only the clock time. Confirm the route terminal and
+        select cargo separately.
       </p>
     </div>
   );
