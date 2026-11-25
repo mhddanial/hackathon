@@ -133,5 +133,14 @@
     "actual_configuration_status": "PENDING_USER_CORRECTION_AND_MANUAL_RETEST",
     "evidence": "supabase-config-fix.json",
     "backend_or_contract_change": false
+  },
+  "occurrence_follow_up": {
+    "date": "2026-10-25",
+    "user_reported_reason": "MISSING_SERVICE_DATE",
+    "user_reported_schema": "Ten legacy columns; no dated-occurrence metadata",
+    "code_status": "IMPLEMENTED_AND_RETESTED_WITH_SYNTHETIC_DEPENDENCIES",
+    "actual_setup_status": "PENDING_OWNER_MIGRATION_VERIFIED_METADATA_AND_MANUAL_RETEST",
+    "evidence": "occurrence-repair-20261025/verification.json",
+    "live_writes": false
   }
 }

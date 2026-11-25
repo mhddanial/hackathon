@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-25",
+  "timezone": "Asia/Jakarta",
+  "provenance": "Isolated in-memory PGlite/PostgreSQL with synthetic parent rows and roles, not Supabase live deployment or JWT acceptance.",
+  "version": "PostgreSQL 18.6 (PGlite 0.5.11) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "migration": "20261025072150_departure_schedule_occurrences.sql",
+  "result": "passed",
+  "checks_passed": 14,
+  "checks": [
+    "Generated migration executes against an isolated legacy schema",
+    "Legacy rows and columns are unchanged",
+    "A dated occurrence retains its original source-offset text",
+    "Duplicate identity and date are rejected",
+    "Unknown parent identity is rejected",
+    "Cutoff at or after departure is rejected",
+    "Service date must match the Jakarta departure date",
+    "Source timestamps without an offset are rejected",
+    "Unknown service permission and null array members are rejected",
+    "Missing verification is not filled from creation time or a default",
+    "Authenticated SELECT retains parent RLS visibility",
+    "Authenticated has no INSERT UPDATE DELETE privileges",
+    "Anonymous cannot read occurrence metadata",
+    "Deleting a template cleans its own occurrences without blocking legacy CRUD"
+  ],
+  "live_writes": false
+}

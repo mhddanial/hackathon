@@ -50,6 +50,7 @@ export function parseDepartureError(status: number, body: unknown): DepartureApi
       SCHEDULE_MISMATCH: "The target conflicts with the terminal, destination or sailing date. Correct the plan or choose another target.",
       SERVICE_MISMATCH: "The target does not permit the selected service. Correct the service or target.",
       REQUEST_TOO_LARGE: "The planning request is too large. Shorten the input values.",
+      OCCURRENCE_STORAGE_UNAVAILABLE: "Dated sailing data is not configured yet. Ask the project owner to complete the departure schedule setup, then retry.",
     };
     return new DepartureApiError(status, messages[row.code] || unavailable().message, row.fields as string[]);
   } catch { return unavailable(); }

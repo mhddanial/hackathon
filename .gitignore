@@ -90,3 +90,4 @@ yarn-error.log*
 !/frontend/src/lib/departure-api.ts
 !/frontend/src/lib/departure-contract.ts
 !/frontend/src/lib/departure-form.ts
+!/frontend/src/lib/departure-display.ts

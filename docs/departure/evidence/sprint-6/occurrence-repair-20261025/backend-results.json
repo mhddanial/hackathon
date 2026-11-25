@@ -1,0 +1,2395 @@
+{
+  "date": "2026-10-25",
+  "timezone": "Asia/Jakarta",
+  "provenance": "SYNTHETIC: real ASGI/auth SDK/owner-route code with mocked Auth/database/OSRM/model; no real login/sailing/traffic.",
+  "dotenv_disabled": true,
+  "network_blocked": true,
+  "exit_code": 0,
+  "counts": {
+    "failed": 0,
+    "skipped": 0,
+    "passed": 476
+  },
+  "tests": {
+    "backend/tests/test_departure_occurrences.py::test_mode_is_explicit_and_validated[legacy]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_mode_is_explicit_and_validated[occurrences]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_dated_metadata_repairs_clock_only_parent_without_altering_it[08:00-SAFE-30]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_dated_metadata_repairs_clock_only_parent_without_altering_it[08:20-RISKY-10]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_dated_metadata_repairs_clock_only_parent_without_altering_it[09:10-MISSED--40]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_automatic_selection_uses_dated_rows_and_preserves_null_request_target": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_partial_metadata_never_invents_missing_values[source_timezone-MISSING_SOURCE_ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_partial_metadata_never_invents_missing_values[source_departure_at-MISSING_DEPARTURE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_partial_metadata_never_invents_missing_values[source_cutoff_at-MISSING_CUTOFF]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_partial_metadata_never_invents_missing_values[allowed_service_kinds-SERVICE_UNKNOWN]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_partial_metadata_never_invents_missing_values[verified_at-FRESHNESS_UNKNOWN]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_other_service_date_is_not_borrowed": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_out_of_scope_metadata_response_fails_closed[patch0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_out_of_scope_metadata_response_fails_closed[patch1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_missing_occurrence_storage_is_setup_error_not_a_plausible_result[PGRST205]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_missing_occurrence_storage_is_setup_error_not_a_plausible_result[42P01]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_metadata_cannot_override_parent_binding": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_conflicting_metadata_cannot_choose_one_silently": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_legacy_mode_makes_no_occurrence_query": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_occurrence_store_preserves_midnight_and_source_zone[Asia/Jakarta-23:50-2026-10-24-2026-10-24T00:50:00+07:00-2026-10-24T00:40:00+07:00-20]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_occurrence_store_preserves_midnight_and_source_zone[Asia/Singapore-22:00-2026-10-23-2026-10-24T00:30:00+08:00-2026-10-24T00:00:00+08:00-30]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_occurrence_mode_still_checks_freshness_and_route_confidence": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_candidate_overflow_stays_unavailable": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_invalid_parent_identity_is_not_sent_to_the_occurrence_store": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_occurrences.py::test_utc_database_verification_time_is_normalized_without_losing_source_offset": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_success_examples_validate_without_contract_edits[selected-safe]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_success_examples_validate_without_contract_edits[automatic-safe]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_success_examples_validate_without_contract_edits[selected-missing-cutoff]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[EMPTY-SUCCESS]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[ONLY-UNKNOWN-CANDIDATES]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[ONLY-INCOMPATIBLE-CANDIDATES]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[AUTO-EARLIEST-SAFE-TIE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[AUTO-RISKY-WHEN-NO-SAFE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[AUTO-ALL-MISSED]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[PRESERVE-MISSED-TARGET]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[AUTO-SAFE-BEFORE-RISKY]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[ALTERNATIVES-CAP-THREE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[CONFLICTING-DUPLICATE-ID]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[IDENTICAL-DUPLICATE-ID]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[EXCLUDE-UNKNOWN-KEEP-VALID]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[AUTO-CANDIDATE-OVERFLOW]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_pure[SELECTED-CANDIDATE-OVERFLOW]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[EMPTY-SUCCESS]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[ONLY-UNKNOWN-CANDIDATES]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[ONLY-INCOMPATIBLE-CANDIDATES]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[AUTO-EARLIEST-SAFE-TIE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[AUTO-RISKY-WHEN-NO-SAFE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[AUTO-ALL-MISSED]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[PRESERVE-MISSED-TARGET]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[AUTO-SAFE-BEFORE-RISKY]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[ALTERNATIVES-CAP-THREE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[CONFLICTING-DUPLICATE-ID]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[IDENTICAL-DUPLICATE-ID]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[EXCLUDE-UNKNOWN-KEEP-VALID]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[AUTO-CANDIDATE-OVERFLOW]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_frozen_selection_fixture_http[SELECTED-CANDIDATE-OVERFLOW]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_selection_and_alternative_order_are_independent_of_input_order": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_exclusions_preserve_missing_versus_known_incompatible_data[terminal-batam_center-SCHEDULE_MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_exclusions_preserve_missing_versus_known_incompatible_data[destination-Wrong destination-SCHEDULE_MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_exclusions_preserve_missing_versus_known_incompatible_data[service_date-2026-10-24-SCHEDULE_MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_exclusions_preserve_missing_versus_known_incompatible_data[allowed_service_kinds-value3-SERVICE_MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_exclusions_preserve_missing_versus_known_incompatible_data[source_timezone-None-MISSING_SOURCE_ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_exclusions_preserve_missing_versus_known_incompatible_data[service_date-None-MISSING_SERVICE_DATE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_exclusions_preserve_missing_versus_known_incompatible_data[schedule_id-None-NO_EVALUABLE_SCHEDULES]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_all_missed_ties_use_departure_then_uuid": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_exact_zero_and_threshold_in_automatic_choice": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_unknown_main_never_gets_calculated_alternatives_or_substitution": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_shared_clock_alone_does_not_warn_physical_duplicate": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_unknown_congestion_excludes_all_automatic_candidates": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_limits_and_one_route_call[False-100-SAFE-False-100]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_limits_and_one_route_call[False-101-UNAVAILABLE-True-100]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_limits_and_one_route_call[True-100-SAFE-False-101]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_candidate_limits_and_one_route_call[True-101-SAFE-True-101]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_selecting_an_alternative_preserves_road_plan_and_recalculates": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_conflicting_automatic_group_is_deterministic_under_permutation": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_conflicting_invalid_raw_values_do_not_collapse_to_identical_nulls": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_explicit_next_day_sailing_is_not_inferred_recurrence": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_destination_matching_is_normalized_exact_not_fuzzy": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_adopting_latest_departure_recalculates_instead_of_reusing_route": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_alternatives.py::test_automatic_exclusion_details_stay_bounded_and_failure_of_candidate_read_is_503": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[SAFE-30]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[RISKY-5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[MISSED-5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[ZERO-BUFFER]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[EXACT-THRESHOLD]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[FRACTION-BELOW]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[FRACTION-NEGATIVE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[ZERO-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[APPLY-CONGESTION-ONCE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[MISSING-CUTOFF]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[CUTOFF-AFTER-SAILING]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[CUTOFF-EQUAL-SAILING]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[UNKNOWN-SERVICE-DATE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[UNKNOWN-SOURCE-ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[INVALID-SOURCE-ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[OFFSET-ZONE-CONFLICT]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[UNKNOWN-SERVICE-KIND]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[UNKNOWN-FRESHNESS]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[STALE-SCHEDULE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[FUTURE-VERIFICATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[SOURCE-SINGAPORE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[MIDNIGHT-ARRIVAL]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[EXPLICIT-PREVIOUS-DAY-CUTOFF]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[ZONE-CHANGES-SERVICE-DATE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[FRESHNESS-EXACT-LIMIT]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[HAVERSINE-FALLBACK]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[DEFAULT-CONGESTION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[MISSING-CONGESTION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[UNVERIFIED-CORRIDOR]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[NEGATIVE-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[NONFINITE-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[BOOLEAN-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[OVERSIZED-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[SCHEDULE-OUTAGE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[ROUTE-TIMEOUT]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[AUTH-EXPIRED]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[AUTH-OUTAGE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[INVALID-DAY-TYPE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[OUTSIDE-BATAM]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[INVALID-CLOCK]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[INVALID-DATE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[UNSUPPORTED-HORIZON]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[UNSUPPORTED-TERMINAL]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[CLIENT-THRESHOLD-OVERRIDE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[TARGET-NOT-FOUND]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[TARGET-TERMINAL-MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[TARGET-DESTINATION-MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[TARGET-DATE-MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_sprint_one_selected_http_fixtures[TARGET-SERVICE-MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_authentication_precedes_schedule_and_route_reads[None]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_authentication_precedes_schedule_and_route_reads[Basic abc]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_authentication_precedes_schedule_and_route_reads[Bearer]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_authentication_precedes_schedule_and_route_reads[Bearer invalid]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_auth_outage_preserves_existing_safe_shape[429]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_auth_outage_preserves_existing_safe_shape[500]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_auth_outage_preserves_existing_safe_shape[503]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_auth_outage_preserves_existing_safe_shape[timeout]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_auth_outage_preserves_existing_safe_shape[malformed]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_strict_json_validation_does_not_echo_input[{\"origin\":{},\"origin\":{}}]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_strict_json_validation_does_not_echo_input[{\"private\":\"secret\", \"safety_buffer_min\": NaN}]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_strict_json_validation_does_not_echo_input[[]]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_strict_json_validation_does_not_echo_input[{]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_strict_json_validation_does_not_echo_input[null]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_strict_json_validation_does_not_echo_input[\\xff\\xfe{\\x00\"\\x00p\\x00r\\x00i\\x00v\\x00a\\x00t\\x00e\\x00\"\\x00:\\x00\"\\x00s\\x00e\\x00c\\x00r\\x00e\\x00t\\x00\"\\x00}\\x00]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_optional_target_enables_automatic_choice[None]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_optional_target_enables_automatic_choice[omitted]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_request_and_response_byte_limits": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_dependency_failures_cannot_become_successful_fallbacks[db-outage-DEPENDENCY_UNAVAILABLE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_dependency_failures_cannot_become_successful_fallbacks[db-timeout-DEPENDENCY_TIMEOUT]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_dependency_failures_cannot_become_successful_fallbacks[db-malformed-INVALID_DEPENDENCY_RESPONSE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_dependency_failures_cannot_become_successful_fallbacks[db-corridor_outage-DEPENDENCY_UNAVAILABLE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_dependency_failures_cannot_become_successful_fallbacks[osrm-outage-DEPENDENCY_UNAVAILABLE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_dependency_failures_cannot_become_successful_fallbacks[osrm-timeout-DEPENDENCY_TIMEOUT]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_dependency_failures_cannot_become_successful_fallbacks[osrm-malformed-INVALID_DEPENDENCY_RESPONSE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_registered_endpoint_startup_config_and_source_provenance": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_clock_only_database_row_stays_unavailable_and_is_not_enriched": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_invalid_configuration_prevents_startup": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_api.py::test_main_registers_endpoint_without_replacing_existing_routes": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_fixture_rejected[INVALID-DAY-TYPE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_fixture_rejected[OUTSIDE-BATAM]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_fixture_rejected[INVALID-CLOCK]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_fixture_rejected[INVALID-DATE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_fixture_rejected[UNSUPPORTED-HORIZON]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_fixture_rejected[UNSUPPORTED-TERMINAL]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_fixture_rejected[CLIENT-THRESHOLD-OVERRIDE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_configuration_fixture_rejected[ZERO-SAFETY-CONFIG]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_configuration_fixture_rejected[NEGATIVE-SAFETY-CONFIG]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_configuration_fixture_rejected[INVALID-FRESHNESS-CONFIG]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_invalid_dependency_duration_rejected_before_calculation[NEGATIVE-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_invalid_dependency_duration_rejected_before_calculation[NONFINITE-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_invalid_dependency_duration_rejected_before_calculation[BOOLEAN-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_invalid_dependency_duration_rejected_before_calculation[OVERSIZED-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[True-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[True-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[False-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[False-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[15-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[15-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[nan-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[nan-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[inf-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[inf-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[-inf-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[-inf-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[0-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[0-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[-0.1-safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_requires_finite_positive_numeric_minutes[-0.1-schedule_max_age_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_config_environment_is_explicit_and_does_not_load_dotenv": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[True-104]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[1.1-104_0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[1.1-104_1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[nan-104]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[1.1-inf]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[0.699-104]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[1.251-104]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[1-103.799]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_coordinate_types_and_coverage[1-104.301]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides6]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides7]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides8]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides9]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides10]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides11]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_strict_request_contract[overrides12]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_request_normalizes_strings_derives_day_and_reuses_catalog": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_result_serialization_preserves_contract_and_rejects_invalid_states": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_occurrence_cannot_claim_conflicting_identity_or_instants": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_selection_counts_are_bounded": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[contract_version]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[status]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[reason_code]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[reason]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[plan]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[planned_departure_at]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[selected_schedule]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[travel_time_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[estimated_arrival_at]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[latest_departure_estimate_at]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[safety_buffer_min]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[route_estimate]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[alternatives]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[selection]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[exclusions]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[sources]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[data_status]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[assumptions]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[warnings]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[calculated_at]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_every_successful_response_key_is_required[disclaimer]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_result_rejects_arithmetic_or_provenance_changes": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_contracts.py::test_alternative_model_and_same_plan_threshold_validation": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[SAFE-30]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[RISKY-5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[MISSED-5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[ZERO-BUFFER]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[EXACT-THRESHOLD]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[FRACTION-BELOW]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[FRACTION-NEGATIVE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[ZERO-DURATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[APPLY-CONGESTION-ONCE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[MISSING-CUTOFF]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[CUTOFF-AFTER-SAILING]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[CUTOFF-EQUAL-SAILING]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[UNKNOWN-SERVICE-DATE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[UNKNOWN-SOURCE-ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[INVALID-SOURCE-ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[OFFSET-ZONE-CONFLICT]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[UNKNOWN-SERVICE-KIND]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[UNKNOWN-FRESHNESS]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[STALE-SCHEDULE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[FUTURE-VERIFICATION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[SOURCE-SINGAPORE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[MIDNIGHT-ARRIVAL]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[EXPLICIT-PREVIOUS-DAY-CUTOFF]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[ZONE-CHANGES-SERVICE-DATE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[FRESHNESS-EXACT-LIMIT]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[HAVERSINE-FALLBACK]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[DEFAULT-CONGESTION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[MISSING-CONGESTION]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_sprint_one_domain_fixture[UNVERIFIED-CORRIDOR]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_unrounded_classifier_boundaries[None-UNAVAILABLE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_unrounded_classifier_boundaries[-1e-06-MISSED]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_unrounded_classifier_boundaries[0-RISKY]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_unrounded_classifier_boundaries[14.999999-RISKY]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_unrounded_classifier_boundaries[15-SAFE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_unrounded_classifier_boundaries[15.000001-SAFE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_buffer_is_not_a_decision[True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_buffer_is_not_a_decision[0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_buffer_is_not_a_decision[nan]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_buffer_is_not_a_decision[inf]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_buffer_is_not_a_decision[-inf]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_already_adjusted_fractional_duration_and_injected_threshold": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes0-MISSING_DEPARTURE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes1-INVALID_SCHEDULE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes2-INVALID_CUTOFF]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes3-INVALID_FRESHNESS]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes4-INVALID_FRESHNESS]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes5-INVALID_SOURCE_ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes6-INVALID_SOURCE_ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes7-INVALID_SCHEDULE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes8-NO_EVALUABLE_SCHEDULES]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_invalid_or_missing_row_metadata_is_explicitly_unavailable[changes9-NO_EVALUABLE_SCHEDULES]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_source_zone_conversion_retains_original_timestamps": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_untrusted_congestion_only_retains_separate_route_estimate[default_fallback]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_untrusted_congestion_only_retains_separate_route_estimate[unavailable]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_untrusted_congestion_only_retains_separate_route_estimate[None]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_freshness_priority_and_subminute_limit": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_known_incompatible_occurrence_cannot_generate_recommendation[destination-Other destination-SCHEDULE_MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_known_incompatible_occurrence_cannot_generate_recommendation[allowed_service_kinds-value1-SERVICE_MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_known_incompatible_occurrence_cannot_generate_recommendation[allowed_service_kinds-value2-SERVICE_MISMATCH]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_latest_departure_may_be_in_past_and_requires_recalculation": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_missing_inputs_are_unavailable_without_fabricated_zero": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_calculation.py::test_datetime_and_timedelta_range_overflow_are_unavailable": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_schedule_metadata_failures_remain_domain_unavailability[patch0-INVALID_SCHEDULE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_schedule_metadata_failures_remain_domain_unavailability[patch1-INVALID_SCHEDULE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_schedule_metadata_failures_remain_domain_unavailability[patch2-MISSING_SOURCE_ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_schedule_metadata_failures_remain_domain_unavailability[patch3-INVALID_CUTOFF]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_schedule_metadata_failures_remain_domain_unavailability[patch4-INVALID_SOURCE_ZONE]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_schedule_metadata_failures_remain_domain_unavailability[patch5-INVALID_FRESHNESS]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_target_is_read_independently_and_preserved_when_missed": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_bounded_duplicate_target_lookup[identical]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_bounded_duplicate_target_lookup[conflicting]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_bounded_duplicate_target_lookup[overflow]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_malformed_or_over_limit_envelope_is_not_empty_success[None]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_malformed_or_over_limit_envelope_is_not_empty_success[value1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_malformed_or_over_limit_envelope_is_not_empty_success[value2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_malformed_or_over_limit_envelope_is_not_empty_success[value3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_malformed_or_over_limit_envelope_is_not_empty_success[value4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_hidden_default_corridor_does_not_establish_context[None]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_hidden_default_corridor_does_not_establish_context[unknown_training_category]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_missing_multiplier_mapping_does_not_establish_context": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_owner_is_called_once_with_route_only_inputs": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_invalid_route_plan_echo_is_rejected": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_date_overflow_is_unavailable_not_wrapped_or_500": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_socket_operations_shrink_to_absolute_deadline_and_do_not_wait_for_outer_coroutine": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_real_blocked_socket_read_has_transport_timeout_without_network": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_client_caps_each_operation_and_shared_total_budget": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_slow_chunks_and_response_size_are_bounded": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_request_local_hooks_do_not_leak_between_threads_or_into_owner_defaults": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_httpcore_transport_reads_real_protocol_without_external_network": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_httpcore_protocol_errors_map_to_safe_httpx_errors[INVALID\\r\\n\\r\\n]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_httpcore_protocol_errors_map_to_safe_httpx_errors[HTTP/1.1 200 OK\\r\\nContent-Length: 10\\r\\n\\r\\nx]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_invalid_compression_maps_to_safe_transport_error": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_stuck_dns_resolver_is_killed_at_transport_deadline": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_numeric_address_bypasses_resolver_and_connect_uses_remaining_budget": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_deadline_expiring_during_child_startup_also_kills_resolver": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_departure_dependencies.py::test_resolver_success_uses_isolated_python_and_validated_addresses": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_catalog_names_ids_aliases_resolve_to_same_point[row0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_catalog_names_ids_aliases_resolve_to_same_point[row1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_catalog_names_ids_aliases_resolve_to_same_point[row2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_catalog_names_ids_aliases_resolve_to_same_point[row3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_catalog_names_ids_aliases_resolve_to_same_point[row4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_catalog_names_ids_aliases_resolve_to_same_point[row5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_unresolved_location_returns_clarification_without_routing[Terminal-location_ambiguous]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_unresolved_location_returns_clarification_without_routing[Singapore-location_unknown]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_unresolved_location_returns_clarification_without_routing[-1,104-outside_coverage]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_named_route_preserves_date_geometry_and_planning_inputs": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_midnight_cutoff_keeps_calendar_day[22:00-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_midnight_cutoff_keeps_calendar_day[23:40-False]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_clock_only_cross_midnight_requests_date": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_or_conflicting_planning_is_rejected[overrides0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_or_conflicting_planning_is_rejected[overrides1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_or_conflicting_planning_is_rejected[overrides2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_or_conflicting_planning_is_rejected[overrides3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_or_conflicting_planning_is_rejected[overrides4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_or_conflicting_planning_is_rejected[overrides5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_osrm_outage_keeps_explicit_approximate_connection": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_geometry_simplification_preserves_endpoints_and_bounded_valid_points": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_direct_route_rejects_outside_area_before_request": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_missing_or_distant_corridor_does_not_fabricate_id": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_route_aware_match_prefers_mid_route_corridor": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_route_aware_match_rejects_no_close_corridor": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_route_geometry_does_not_match_or_raise[None]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_route_geometry_does_not_match_or_raise[not a geometry object]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_route_geometry_does_not_match_or_raise[geometry2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_route_geometry_does_not_match_or_raise[geometry3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_route_geometry_does_not_match_or_raise[geometry4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_route_geometry_does_not_match_or_raise[geometry5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_invalid_route_geometry_does_not_match_or_raise[geometry6]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_partial_match_warning_is_returned_for_planner_and_oracle": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_no_route_match_falls_back_to_origin_segment": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_no_available_segment_reports_unavailable_without_inventing_reference": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_multiple_osrm_routes_get_independent_estimates_and_departure_values": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_alternatives_endpoint_returns_one_real_route_and_no_fake_options": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_duplicate_osrm_routes_are_deduplicated_without_filling_slots": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_missing_or_malformed_osrm_routes_use_single_haversine_fallback[payload0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_missing_or_malformed_osrm_routes_use_single_haversine_fallback[payload1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_missing_or_malformed_osrm_routes_use_single_haversine_fallback[payload2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_missing_or_malformed_osrm_routes_use_single_haversine_fallback[payload3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_missing_or_malformed_osrm_routes_use_single_haversine_fallback[payload4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_visualization.py::test_native_tool_loop_saves_map_but_does_not_send_geometry_to_model": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_http_and_oracle_have_equivalent_validated_calculations[extra0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_http_and_oracle_have_equivalent_validated_calculations[extra1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_http_and_oracle_have_equivalent_validated_calculations[extra2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_cutoff_slack_and_arrival_use_calendar_and_exact_boundary[23:14-1-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_cutoff_slack_and_arrival_use_calendar_and_exact_boundary[23:15-0-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_cutoff_slack_and_arrival_use_calendar_and_exact_boundary[23:16--1-False]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_route_only_date_and_clock_only_do_not_invent_calendar": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_context_uses_validated_paired_success_and_resolved_date": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_latest_turn_multiple_routes_require_selection": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_contract_is_shared_and_historical_results_still_validate": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_cross_period_suggestion_is_explicit": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_clock_only_arrival_crossing_midnight_requires_date": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_route_oracle_parity.py::test_native_provider_receives_typed_route_reference_and_saves_new_estimate": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_corridor_outage_is_503_and_never_claims_a_database_fallback": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_default_preserves_planning_fields_and_explicit_uncertainty": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_road_name_reaches_endpoint_and_oracle_for_every_source[ml_model]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_road_name_reaches_endpoint_and_oracle_for_every_source[database]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_road_name_reaches_endpoint_and_oracle_for_every_source[fallback_default]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[6]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[7]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[8]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[9]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[10]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[11]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[12]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[13]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[14]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[15]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[16]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[17]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[18]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[19]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[20]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[21]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[22]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_peak_feature_matches_training[23]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_invalid_inputs_are_rejected_before_database[SEG007-weekday-8]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_invalid_inputs_are_rejected_before_database[SEG001-holiday-8]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_invalid_inputs_are_rejected_before_database[SEG001-weekday--1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_invalid_inputs_are_rejected_before_database[SEG001-weekday-24]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_invalid_inputs_are_rejected_before_database[SEG001-weekday-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_missing_segment_remains_404": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_model_uses_package_feature_order_and_mapping": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_model_failure_uses_validated_database_window[missing_model]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_model_failure_uses_validated_database_window[prediction_error]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_model_failure_uses_validated_database_window[unknown_label]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_model_failure_uses_validated_database_window[missing_mapping]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_model_failure_uses_validated_database_window[unknown_corridor]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_model_failure_uses_validated_database_window[feature_mismatch]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[6-9-6-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[6-9-9-False]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[19-6-23-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[19-6-0-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[19-6-6-False]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[0-24-23-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[0-0-0-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_half_open_midnight_and_full_day_windows[6-6-23-True]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch0]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch1]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch2]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch3]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch4]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch5]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch6]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_malformed_database_rows_are_unavailable_not_assumed_data[patch7]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_overlapping_windows_do_not_pick_arbitrary_first_row": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_database_fallback_outage_returns_503": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_artifact_package_is_validated[missing_key]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_artifact_package_is_validated[bad_model]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_artifact_package_is_validated[duplicate_features]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_artifact_package_is_validated[feature_names]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_artifact_package_is_validated[feature_count]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_artifact_package_is_validated[bad_mapping]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_oracle_outage_has_safe_error_without_result_card": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_congestion.py::test_http_status_contract_and_weekday_normalization": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_missing_malformed_or_invalid_tokens_are_rejected[None]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_missing_malformed_or_invalid_tokens_are_rejected[Basic abc]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_missing_malformed_or_invalid_tokens_are_rejected[Bearer]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_missing_malformed_or_invalid_tokens_are_rejected[Bearer invalid-token]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_invalid_credentials_and_service_outages_have_different_errors[401]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_invalid_credentials_and_service_outages_have_different_errors[403]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_invalid_credentials_and_service_outages_have_different_errors[429]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_invalid_credentials_and_service_outages_have_different_errors[500]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_invalid_credentials_and_service_outages_have_different_errors[503]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_invalid_credentials_and_service_outages_have_different_errors[network]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_invalid_credentials_and_service_outages_have_different_errors[malformed]": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_verified_jwt_is_forwarded_and_shared_dependencies_verify_once": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_concurrent_users_get_separate_tokens_and_clients": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_existing_route_history_uses_verified_jwt_and_owner_filter": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_legacy_schema_failure_is_sanitized": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    },
+    "backend/tests/test_oracle_auth.py::test_endpoint_errors_are_not_mislabeled_as_auth_errors": {
+      "setup": "passed",
+      "call": "passed",
+      "teardown": "passed"
+    }
+  }
+}

@@ -1,11 +1,13 @@
 // D6-01 synthetic browser acceptance; consumes the existing D5 UI checks.
 // No user Chrome, .env reads, real login/API, or persisted Auth state.
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
-const evidence = fileURLToPath(new URL("./", import.meta.url));
+const uiRefresh = process.argv.includes("--ui-refresh");
+const evidence = fileURLToPath(new URL(uiRefresh ? "./ui-improvement-20261025/" : "./", import.meta.url));
+await mkdir(evidence, { recursive: true });
 const require = createRequire(import.meta.url);
 const { chromium } = require("/private/tmp/departure-headless-d5-06/node_modules/playwright");
 process.env.DEPARTURE_EVIDENCE_DIR = evidence;
@@ -38,7 +40,7 @@ page.on("response", response => {
     responses.push({ input: response.request().postDataJSON(), http_status: response.status(), actual: body });
   })());
 });
-const result = { task: u4 ? "D6-04_FIXTURE_PREPARATION" : shared ? "D6-05_SHARED_LINT_REGRESSIONS" : routeRegression ? "D6-03_ROUTE_REGRESSION" : "D6-01", date: "2026-10-24", timezone: "Asia/Jakarta", provenance: "SYNTHETIC SIMULATION ONLY: real headless Next UI with loopback fake Auth/API. No live backend, real login/sailing/traffic or participant evidence.", browser: browser.version() };
+const result = { task: uiRefresh ? "D5-03_D5-06_UI_IMPROVEMENT" : u4 ? "D6-04_FIXTURE_PREPARATION" : shared ? "D6-05_SHARED_LINT_REGRESSIONS" : routeRegression ? "D6-03_ROUTE_REGRESSION" : "D6-01", date: uiRefresh ? "2026-10-25" : "2026-10-24", timezone: "Asia/Jakarta", provenance: "SYNTHETIC SIMULATION ONLY: real headless Next UI with loopback fake Auth/API. No live backend, real login/sailing/traffic or participant evidence.", browser: browser.version() };
 try {
   if (routeRegression) {
     await page.goto("http://127.0.0.1:3011/login");

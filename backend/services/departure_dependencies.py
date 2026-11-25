@@ -5,14 +5,16 @@ import math
 from typing import Any, Literal
 
 import httpx
-from pydantic import ValidationError
+from pydantic import TypeAdapter, ValidationError
+from postgrest.exceptions import APIError
 import requests
 
 from auth import AuthenticatedContext
+from departure_config import ScheduleMode
 from routers import route
 from route_geometry import compact_geometry
 from schemas.departure_recommendation import (
-    CandidateBatch, DepartureRequest, RouteInput, ScheduleAssessment, ScheduleCandidate, ScheduleOccurrence, Warning,
+    CandidateBatch, DepartureRequest, RouteInput, ScheduleAssessment, ScheduleCandidate, ScheduleID, ScheduleOccurrence, Warning,
 )
 from schemas.route import RouteData
 from services.departure_io import BoundedClient, IOOverrides, RequestBudget, io_overrides
@@ -21,6 +23,8 @@ from services.departure_recommendation import schedule_candidate
 DB_TIMEOUT_SECONDS = 5
 ROUTE_TIMEOUT_SECONDS = 4
 SELECTED_ROW_LIMIT = 101
+OCCURRENCE_TABLE = "departure_schedule_occurrences"
+OCCURRENCE_FIELDS = ("service_date", "source_timezone", "source_departure_at", "source_cutoff_at", "allowed_service_kinds", "verified_at")
 TERMINAL_GROUPS = {"batu_ampar": "TM001", "batam_center": "TM002", "sekupang": "TM003"}
 
 
@@ -60,14 +64,16 @@ class ScheduleLookup:
 class DepartureDependencies:
     def __init__(self, context: AuthenticatedContext, budget: RequestBudget,
                  *, source: Literal["database", "synthetic_fixture"] = "database",
+                 schedule_mode: ScheduleMode = "legacy",
                  route_transport: httpx.BaseTransport | None = None):
         self.context, self.budget, self.source = context, budget, source
+        self.schedule_mode = schedule_mode
         self.route_transport = route_transport
         self.failure: DepartureError | None = None
         self.corridor_verified = False
         self.corridor_segment: str | None = None
 
-    def execute(self, query: Any, *, limit: int) -> list[dict[str, Any]]:
+    def execute(self, query: Any, *, limit: int, occurrence_store: bool = False) -> list[dict[str, Any]]:
         try:
             self.budget.remaining()
             # Auth owns this client's lifecycle; never mutate a global/shared client.
@@ -79,7 +85,47 @@ class DepartureDependencies:
             self.budget.remaining()
             return rows
         except Exception as error:
+            if occurrence_store and isinstance(error, APIError) and error.code in ("42P01", "PGRST205"):
+                raise DepartureError("OCCURRENCE_STORAGE_UNAVAILABLE") from None
             raise dependency_failure(error) from None
+
+    def attach_occurrences(self, rows: list[dict[str, Any]], plan: DepartureRequest) -> tuple[list[dict[str, Any]], bool]:
+        """Bounded read of explicit occurrences; never assign request dates to clocks.
+
+        Parent identity/terminal/destination stay authoritative. Only the six dated
+        metadata fields may come from the new store. Missing metadata remains null.
+        """
+        if self.schedule_mode == "legacy" or not rows:
+            return rows, False
+        identities = set()
+        for row in rows:
+            try:
+                identities.add(TypeAdapter(ScheduleID).validate_python(row.get("id", row.get("schedule_id"))))
+            except (ValidationError, ValueError, TypeError):
+                continue  # Retain the bad row for a domain exclusion; never query its raw identity.
+        identities = sorted(identities)
+        if not identities:
+            return rows, False
+        query = (self.context.database.table(OCCURRENCE_TABLE)
+                 .select("schedule_id," + ",".join(OCCURRENCE_FIELDS) + ",verification_source")
+                 .in_("schedule_id", identities).eq("service_date", plan.service_date.isoformat())
+                 .order("schedule_id").limit(101))
+        metadata = self.execute(query, limit=101, occurrence_store=True)
+        grouped: dict[str, list[dict[str, Any]]] = {}
+        for record in metadata:
+            identity = record.get("schedule_id")
+            if not isinstance(identity, str) or identity not in identities or record.get("service_date") != plan.service_date.isoformat():
+                raise DepartureError("INVALID_DEPENDENCY_RESPONSE")
+            grouped.setdefault(identity, []).append(record)
+        combined = []
+        for row in rows:
+            identity = row.get("id", row.get("schedule_id"))
+            matches = grouped.get(identity, []) if isinstance(identity, str) else []
+            for record in matches or [{}]:
+                reference = record.get("verification_source")
+                combined.append({**row, **{name: record.get(name) for name in OCCURRENCE_FIELDS},
+                                 "_dummy_occurrence": isinstance(reference, str) and reference.startswith("DUMMY:")})
+        return combined[:100], len(metadata) == 101 or len(combined) > 100
 
     def selected_schedule(self, plan: DepartureRequest) -> ScheduleLookup:
         try:
@@ -89,6 +135,8 @@ class DepartureDependencies:
             raise dependency_failure(error) from None
         if not rows:
             raise DepartureError("SCHEDULE_NOT_FOUND", 404, ("schedule_id",))
+        overflow = len(rows) == SELECTED_ROW_LIMIT
+        rows, metadata_overflow = self.attach_occurrences(rows, plan)
         assessments = []
         fingerprints = []
         for row in rows:
@@ -99,20 +147,23 @@ class DepartureDependencies:
             assessments.append(candidate.assessment)
             fingerprints.append(candidate.fingerprint)
         first = assessments[0]
-        ambiguous = len(rows) == SELECTED_ROW_LIMIT
+        ambiguous = overflow or metadata_overflow
         for index, candidate in enumerate(assessments[1:], 1):
             if candidate != first or (not isinstance(first.schedule, ScheduleOccurrence) and fingerprints[index] != fingerprints[0]):
                 ambiguous = True
         if ambiguous:
             return ScheduleLookup(ScheduleAssessment(schedule=first.schedule, reason_code="AMBIGUOUS_SCHEDULE"))
         warnings = []
+        if self.schedule_mode == "occurrences" and first.reason_code == "MISSING_SERVICE_DATE":
+            warnings.append(Warning(code="MISSING_DATED_OCCURRENCE", message="No dated metadata is recorded for the selected sailing on the requested service date. Its clock-only template is not proof of operation."))
         if len(rows) > 1:
             warnings.append(Warning(code="DUPLICATE_RECORD_COLLAPSED", message="Identical records for the selected occurrence were collapsed."))
         return ScheduleLookup(first, warnings)
 
     def normalize_record(self, row: Mapping[str, Any]) -> ScheduleCandidate:
         self.budget.remaining()
-        normalized = {**row, "schedule_id": row.get("id", row.get("schedule_id")), "source": self.source}
+        source = "synthetic_fixture" if row.get("_dummy_occurrence") is True else self.source
+        normalized = {**row, "schedule_id": row.get("id", row.get("schedule_id")), "source": source}
         candidate = schedule_candidate(normalized)
         grouping, terminal = row.get("terminal_id"), row.get("terminal")
         if grouping is not None and (not isinstance(terminal, str) or grouping != TERMINAL_GROUPS.get(terminal)):
@@ -131,8 +182,9 @@ class DepartureDependencies:
             if plan.schedule_id is not None:
                 query = query.neq("id", plan.schedule_id)
             rows = self.execute(query, limit=101)
-            return CandidateBatch(candidates=[self.normalize_record(row) for row in rows[:100]],
-                truncated=len(rows) > 100, source=self.source)
+            combined, metadata_overflow = self.attach_occurrences(rows[:100], plan)
+            return CandidateBatch(candidates=[self.normalize_record(row) for row in combined],
+                truncated=len(rows) > 100 or metadata_overflow, source=self.source)
         except Exception as error:
             raise dependency_failure(error) from None
 
@@ -199,7 +251,8 @@ class DepartureDependencies:
                 label = data.congestion_level.lower() if data.congestion_level else None
                 multiplier = (route.level_to_multiplier or {}).get(label)
                 evidence = (evidence and isinstance(multiplier, (int, float)) and not isinstance(multiplier, bool)
-                            and math.isfinite(multiplier) and multiplier > 0 and multiplier == data.congestion_multiplier)
+                            and math.isfinite(multiplier) and multiplier > 0
+                            and round(multiplier, 2) == data.congestion_multiplier)
             return RouteInput(**{**provisional.model_dump(), "context_verified": evidence})
         except OverflowError:
             if self.failure:

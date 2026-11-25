@@ -32,6 +32,7 @@ ERROR_MESSAGES = {
     "DEPENDENCY_TIMEOUT": "A required departure dependency exceeded the request budget.",
     "INVALID_DEPENDENCY_RESPONSE": "A required dependency returned an invalid response.",
     "RESPONSE_LIMIT": "Departure response exceeds the size limit.",
+    "OCCURRENCE_STORAGE_UNAVAILABLE": "Dated sailing metadata storage is not configured. Ask the project owner to complete the departure schedule setup.",
 }
 
 
@@ -120,7 +121,8 @@ router = APIRouter(route_class=DepartureRoute, lifespan=departure_lifespan)
 
 
 def get_dependencies(request: Request, context: Annotated[AuthenticatedContext, Depends(get_authenticated_context)]) -> DepartureDependencies:
-    return DepartureDependencies(context, request.state.departure_budget)
+    return DepartureDependencies(context, request.state.departure_budget,
+                                 schedule_mode=request.app.state.departure_config.schedule_mode)
 
 
 def calculation_clock() -> datetime:

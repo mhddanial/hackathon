@@ -90,6 +90,34 @@ def test_missing_multiplier_mapping_does_not_establish_context(harness, monkeypa
     assert body["status"] == "UNAVAILABLE" and body["reason_code"] == "ROUTE_CONTEXT_UNKNOWN"
 
 
+@pytest.mark.parametrize("label,multiplier", [("high", 1.818), ("medium", 1.227), ("low", 1.066)])
+def test_owner_rounded_model_multiplier_establishes_context(harness, monkeypatch, label, multiplier):
+    from types import SimpleNamespace
+
+    client, state, _ = harness
+    monkeypatch.setattr(route, "rf_model", SimpleNamespace(predict=lambda rows: [label]))
+    monkeypatch.setattr(route, "level_to_multiplier", {label: multiplier})
+    response = client.post(PATH, json=state["data"]["request"], headers=AUTH)
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["route_estimate"]["context_verified"] is True
+    assert body["status"] == "SAFE"
+
+
+def test_incorrect_owner_multiplier_keeps_context_unverified(harness, monkeypatch):
+    client, state, _ = harness
+    original = route.get_ml_congestion
+
+    def wrong_multiplier(*args, **kwargs):
+        result = original(*args, **kwargs)
+        return {**result, "multiplier": result["multiplier"] + 0.01}
+
+    monkeypatch.setattr(route, "get_ml_congestion", wrong_multiplier)
+    body = client.post(PATH, json=state["data"]["request"], headers=AUTH).json()
+    assert body["reason_code"] == "ROUTE_CONTEXT_UNKNOWN"
+    assert body["route_estimate"]["context_verified"] is False
+
+
 def test_owner_is_called_once_with_route_only_inputs(harness, monkeypatch):
     client, state, _ = harness
     original = route.calculate_route

@@ -114,7 +114,7 @@ def match_route_segment(route_geometry: Dict[str, Any] | None) -> Dict[str, Any]
         return None
 
     try:
-        supabase = get_supabase_client()
+        supabase = (io_overrides.get().route_database or get_supabase_client)()
         resp = supabase.table("road_segments").select("segment_id, start_lat, start_lng, end_lat, end_lng").execute()
         segments = resp.data
         if not segments:
@@ -159,7 +159,7 @@ def find_closest_segment(lat: float, lng: float, route_geometry: Dict[str, Any] 
 
     # Fallback for legacy calls and origin-only matching where no route geometry is available.
     try:
-        supabase = get_supabase_client()
+        supabase = (io_overrides.get().route_database or get_supabase_client)()
         resp = supabase.table("road_segments").select("segment_id, start_lat, start_lng, end_lat, end_lng").execute()
         segments = resp.data
         if not segments:
@@ -384,7 +384,7 @@ def _osrm_url(req: RouteRequest, alternatives: bool) -> str:
 
 def _fetch_osrm_candidates(req: RouteRequest, alternatives: bool) -> list[dict[str, Any]]:
     try:
-        resp = requests.get(_osrm_url(req, alternatives), timeout=4)
+        resp = (io_overrides.get().route_get or requests.get)(_osrm_url(req, alternatives), timeout=4)
         if resp.status_code != 200:
             return []
         payload = resp.json()

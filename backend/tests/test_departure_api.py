@@ -25,7 +25,8 @@ FEATURES = ["hour", "is_peak", "day_type_weekday", "day_type_weekend", "corridor
 def harness(monkeypatch):
     state = {"data": deepcopy(FIXTURES["defaults"]), "calls": [], "auth": None, "db": None,
              "osrm": None, "corridor": "industrial_arterial", "transports": [], "source": "synthetic_fixture",
-             "selected_rows": None, "candidate_rows": None}
+             "selected_rows": None, "candidate_rows": None, "occurrences": [], "occurrence_error": None,
+             "raw_occurrences": False}
     monkeypatch.setattr(database, "url", "https://example.supabase.co")
     monkeypatch.setattr(database, "key", "fixture-publishable-key")
     monkeypatch.setattr(route, "rf_model", NS(predict=lambda rows: ["high"]))
@@ -63,6 +64,14 @@ def harness(monkeypatch):
                 rows = [row for row in rows if row.get("id", row.get("schedule_id")) != params["id"].removeprefix("neq.")]
             rows = sorted(rows, key=lambda row: str(row.get("id", row.get("schedule_id", ""))))[:int(params.get("limit", 101))]
             return httpx.Response(200, json=rows)
+        if request.url.path == "/rest/v1/departure_schedule_occurrences":
+            if state["occurrence_error"]:
+                return httpx.Response(404, json={"code": state["occurrence_error"], "message": "private schema diagnostic", "details": None, "hint": None})
+            rows = state["occurrences"]
+            if not state["raw_occurrences"]:
+                identities = params.get("schedule_id", "").removeprefix("in.(").removesuffix(")").split(",")
+                rows = [row for row in rows if row.get("schedule_id") in identities and row.get("service_date") == params["service_date"].removeprefix("eq.")]
+            return httpx.Response(200, json=rows[:int(params.get("limit", 101))])
         if request.url.path == "/rest/v1/road_segments":
             if state["db"] == "corridor_outage" and "segment_id" in params:
                 return httpx.Response(503, json={"code": "private", "message": "private corridor diagnostic"})
@@ -100,7 +109,8 @@ def harness(monkeypatch):
     app.include_router(api.router, prefix=PATH)
 
     def dependencies(request: Request, context=Depends(auth.get_authenticated_context)):
-        return DepartureDependencies(context, request.state.departure_budget, source=state["source"], route_transport=mock)
+        return DepartureDependencies(context, request.state.departure_budget, source=state["source"],
+                                     schedule_mode=request.app.state.departure_config.schedule_mode, route_transport=mock)
 
     app.dependency_overrides[api.get_dependencies] = dependencies
     app.dependency_overrides[api.calculation_clock] = lambda: datetime.fromisoformat(state["data"]["clock"])

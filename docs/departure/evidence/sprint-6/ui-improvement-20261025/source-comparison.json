@@ -1,0 +1,12 @@
+{
+  "scope": "Source comparison only, no .env files read",
+  "files_compared": 80,
+  "mismatches": [],
+  "isolated_frontend": "/private/tmp/departure-sprint5-1a1fjY/frontend",
+  "changed_source_sha256": {
+    "frontend/src/components/departure/DepartureForm.tsx": "842d4bd0b9eab2c97b492e6f672bc9f302a7fe58f8fe554b1aa7ace5e73208b6",
+    "frontend/src/components/departure/DepartureRecommendation.tsx": "d40291f1e7e407b5c5bdb633f67972d87b3edb6a92f82e6ed91f6e53b94a6c39",
+    "frontend/src/components/departure/DepartureResult.tsx": "2a846038ed6be7579242d7612b1deec027e51f12b0491c61374e8089e6572804",
+    "frontend/src/lib/departure-display.ts": "48b68c38a6afe63d4c5bdc318e48d87e713cebbabce42e5f254aa6503d1b7ed3"
+  }
+}

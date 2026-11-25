@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-25",
+  "timezone": "Asia/Jakarta",
+  "scope": "Explicitly requested occurrence repair; code/schema artifacts only, no live activation",
+  "base_revision": "6ae2c36c9772af20cb9441541e67dffb3e1c7bd9",
+  "revision_note": "These are working-tree changes; the base revision does not contain them. No commit created.",
+  "mode_default": "legacy",
+  "activation_variable": "DEPARTURE_SCHEDULE_MODE=occurrences",
+  "source_sha256": {
+    "backend/departure_config.py": "fb80f95bfae1c51185b5d90f22bd631c469b22a7c5a2c885e14fb493351ceb97",
+    "backend/services/departure_dependencies.py": "494a444c4d1dbb3ce22652a0cdbf6f62d7d487a5b280be5d679a7be31c4eb2a7",
+    "backend/routers/departure_recommendation.py": "307ac921deb1eebb2eadf2f467b342341aab5e48019448b4a3e5a3ad679d69fe",
+    "backend/routers/route.py": "67feb3e52d1b3589bf59849f7e5da6a4d26b03ab924172cf9b126571dd31e698",
+    "backend/tests/test_departure_api.py": "c71cf860ce3e3b78ab24424f2d98dfd26e289239d944555bd5746badda46f2fe",
+    "backend/tests/test_departure_occurrences.py": "a287a04c118f35f8abd9aab65ace214c688e965da0b4bce30ed6a19889446c08",
+    "frontend/src/lib/departure-api.ts": "d02f9b77911bcf647f74ef63b2934adedf673d77072ed9e2a56508d943beb3d0",
+    "frontend/scripts/check-departure.mjs": "f4cf1a7d20dd33b33b01004e3b996c026d220db61be2d3b557eecc6ff2bf7f5b",
+    "supabase/migrations/20261025072150_departure_schedule_occurrences.sql": "2b902c20755c2839e9c474a081634e63ca74245d314c420c6c17dc960fa2f4ea"
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python docs/departure/evidence/sprint-6/run_occurrence_checks.py",
+      "exit_code": 0,
+      "passed": 476,
+      "new_occurrence_cases": 25,
+      "failed": 0,
+      "skipped": 0,
+      "network_blocked": true,
+      "dotenv_disabled": true,
+      "log": "backend-tests.log"
+    },
+    {
+      "command": "node docs/departure/evidence/sprint-6/check_occurrence_migration.mjs",
+      "exit_code": 0,
+      "groups_passed": 14,
+      "log": "migration-tests.log",
+      "environment": "PostgreSQL 18.6 (PGlite 0.5.11) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit"
+    },
+    {
+      "command": "node scripts/check-departure.mjs",
+      "cwd": "frontend",
+      "exit_code": 0,
+      "groups_passed": 19,
+      "log": "frontend-helpers.log"
+    },
+    {
+      "command": "npx --no-install tsc --noEmit --incremental false",
+      "cwd": "frontend",
+      "exit_code": 0,
+      "log": "typecheck.log"
+    },
+    {
+      "command": "npx --no-install eslint src/lib/departure-api.ts scripts/check-departure.mjs",
+      "cwd": "frontend",
+      "exit_code": 0,
+      "log": "scoped-lint.log"
+    }
+  ],
+  "migration_generation": {
+    "cli": "supabase@2.122.0",
+    "isolated_workdir": "/private/tmp/departure-migration-gen",
+    "command": "supabase migration new departure_schedule_occurrences --workdir /private/tmp/departure-migration-gen",
+    "generated_file": "20261025072150_departure_schedule_occurrences.sql",
+    "generated_with_cli": true,
+    "supabase_database_connected": false
+  },
+  "postgres_test_note": "PGlite 0.5.11/PostgreSQL 18.6, in-memory synthetic parent/roles. Not a live Supabase or native PG17 test.",
+  "route_change": "Three optional existing io_overrides hooks restored; non-Departure functions and routing formulas preserved.",
+  "initial_test_failure": "Five focused HTTP cases failed at blocked route/database DNS because newer route helper paths bypassed the existing integration boundary. Restored hooks and final network-blocked run passed.",
+  "legacy_parent_schema_altered": false,
+  "legacy_schedules_seeded": false,
+  "user_environment_files_read_or_loaded": false,
+  "application_dependencies_changed": false,
+  "user_processes_touched": false,
+  "application_servers_started": false,
+  "live_migration_applied": false,
+  "live_metadata_populated": false,
+  "real_auth_or_dependency_acceptance_complete": false,
+  "participant_sessions": 0,
+  "deployment": false,
+  "commit_created": false,
+  "new_full_sprint6_tasks_closed": [],
+  "remaining_steps": [
+    "Owner reviews/applies only the additive migration in an approved non-production environment",
+    "Owner supplies verified dated occurrences",
+    "Operator restarts backend with occurrences mode",
+    "Run actual signed-in D6-02 cases and record source/confidence outcomes"
+  ]
+}

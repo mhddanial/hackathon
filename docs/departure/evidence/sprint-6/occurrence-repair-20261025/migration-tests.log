@@ -1,0 +1,15 @@
+PASS Generated migration executes against an isolated legacy schema
+PASS Legacy rows and columns are unchanged
+PASS A dated occurrence retains its original source-offset text
+PASS Duplicate identity and date are rejected
+PASS Unknown parent identity is rejected
+PASS Cutoff at or after departure is rejected
+PASS Service date must match the Jakarta departure date
+PASS Source timestamps without an offset are rejected
+PASS Unknown service permission and null array members are rejected
+PASS Missing verification is not filled from creation time or a default
+PASS Authenticated SELECT retains parent RLS visibility
+PASS Authenticated has no INSERT UPDATE DELETE privileges
+PASS Anonymous cannot read occurrence metadata
+PASS Deleting a template cleans its own occurrences without blocking legacy CRUD
+14 isolated migration/RLS groups passed.

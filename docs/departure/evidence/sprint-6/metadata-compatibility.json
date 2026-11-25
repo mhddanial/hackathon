@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-25",
+  "timezone": "Asia/Jakarta",
+  "provenance": "SYNTHETIC ONLY: injected clock, schedule permissions/timestamps and route. No database, real sailing, Auth, .env or external network.",
+  "checks_passed": 10,
+  "checks": [
+    {
+      "name": "Clock-only schema cannot establish a dated occurrence",
+      "expected_reason": "MISSING_SERVICE_DATE",
+      "actual_reason": "MISSING_SERVICE_DATE",
+      "passed": true
+    },
+    {
+      "name": "Adding only service_date exposes the next missing requirement",
+      "expected_reason": "MISSING_SOURCE_ZONE",
+      "actual_reason": "MISSING_SOURCE_ZONE",
+      "passed": true
+    },
+    {
+      "name": "Complete explicit metadata passes occurrence assessment",
+      "expected_reason": null,
+      "actual_reason": null,
+      "passed": true
+    },
+    {
+      "name": "UTC serialization is not the original Jakarta source offset",
+      "expected_reason": "INVALID_SOURCE_ZONE",
+      "actual_reason": "INVALID_SOURCE_ZONE",
+      "passed": true
+    },
+    {
+      "name": "Missing recorded cutoff stays unavailable",
+      "expected_reason": "MISSING_CUTOFF",
+      "actual_reason": "MISSING_CUTOFF",
+      "passed": true
+    },
+    {
+      "name": "Vessel/capacity cannot replace explicit service permission",
+      "expected_reason": "SERVICE_UNKNOWN",
+      "actual_reason": "SERVICE_UNKNOWN",
+      "passed": true
+    },
+    {
+      "name": "Creation time is not verification time",
+      "expected_reason": "FRESHNESS_UNKNOWN",
+      "actual_reason": "FRESHNESS_UNKNOWN",
+      "passed": true
+    },
+    {
+      "name": "Complete synthetic metadata with road departure 08:00",
+      "actual_status": "SAFE",
+      "actual_buffer_min": 30.0,
+      "passed": true
+    },
+    {
+      "name": "Complete synthetic metadata with road departure 08:20",
+      "actual_status": "RISKY",
+      "actual_buffer_min": 10.0,
+      "passed": true
+    },
+    {
+      "name": "Complete synthetic metadata with road departure 09:10",
+      "actual_status": "MISSED",
+      "actual_buffer_min": -40.0,
+      "passed": true
+    }
+  ],
+  "ddl_executed": false,
+  "live_data_written": false
+}
