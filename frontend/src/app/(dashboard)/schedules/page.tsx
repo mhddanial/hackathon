@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { SlidersHorizontal, MapPin, Calendar, Ship, CheckCircle2, RefreshCw, Anchor } from "lucide-react";
+import { MapPin, Calendar, Ship, RefreshCw, Anchor, Search } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Schedule {
   id: string;
@@ -34,6 +33,9 @@ export default function FerrySchedulesPage() {
   const [loading, setLoading] = useState(true);
   const [selectedTerminal, setSelectedTerminal] = useState("all");
 
+  const [search, setSearch] = useState("");
+  const [selectedDestination, setSelectedDestination] = useState("all");
+
   const fetchSchedules = async () => {
     try {
       setLoading(true);
@@ -51,9 +53,21 @@ export default function FerrySchedulesPage() {
     fetchSchedules();
   }, []);
 
-  const filteredSchedules = selectedTerminal === "all" 
-    ? schedules 
-    : schedules.filter(s => s.terminal_id.toLowerCase() === selectedTerminal.toLowerCase());
+  const destinations = [...new Set(schedules.map(s => s.destination))].sort();
+  const keyword = search.trim().toLowerCase();
+
+  const filteredSchedules = schedules.filter(s =>
+    (selectedTerminal === "all" || s.terminal_id.toLowerCase() === selectedTerminal.toLowerCase()) &&
+    (selectedDestination === "all" || s.destination === selectedDestination) &&
+    [s.terminal_name, s.destination, s.vessel_type, s.departure_time]
+      .some(value => (value ?? "").toLowerCase().includes(keyword))
+  );
+
+  const resetFilters = () => {
+    setSearch("");
+    setSelectedTerminal("all");
+    setSelectedDestination("all");
+  };
 
   const terminals = [
     { id: "all", name: "All Terminals" },
@@ -67,58 +81,24 @@ export default function FerrySchedulesPage() {
       {/* Header */}
       <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="mb-1 text-2xl font-semibold tracking-tight text-foreground">Live Port Schedules</h1>
-          <p className="text-sm text-[#5E6470]">Real-time departure boards and manifest capacity.</p>
+          <h1 className="mb-1 text-2xl font-semibold tracking-tight text-foreground">Ferry Schedules</h1>
+          <p className="text-sm text-[#5E6470]">Recorded departure times and cargo capacity.</p>
         </div>
         <div className="flex gap-2">
           <Button onClick={fetchSchedules} variant="outline" className="rounded-lg px-4 h-10 bg-white border-[#E2E8F0] text-[#5E6470] hover:bg-slate-50 shadow-sm font-medium">
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
             Sync Now
           </Button>
-          <Button variant="outline" className="rounded-lg px-4 h-10 bg-white border-[#E2E8F0] text-[#5E6470] hover:bg-slate-50 shadow-sm font-medium">
-            <SlidersHorizontal className="w-4 h-4 mr-2" />
-            Filters
-          </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8">
-        
-        {/* Left Column: Metric Cards */}
-        <div className="lg:col-span-3 flex flex-col gap-6">
-          <Card className="rounded-[16px] overflow-hidden shadow-sm border-[#E2E8F0] bg-white">
-            <div className="p-6">
-              <div className="w-10 h-10 rounded-full bg-[#EFF6FF] flex items-center justify-center text-[#2563EB] mb-4">
-                <Ship className="w-5 h-5" />
-              </div>
-              <span className="text-[32px] font-bold text-[#1A1D27] leading-none block mb-1">
-                {loading ? "--" : schedules.length}
-              </span>
-              <span className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest">Total Daily Trips</span>
-            </div>
-          </Card>
-          
-          <Card className="rounded-[16px] overflow-hidden shadow-sm border-[#E2E8F0] bg-white">
-            <div className="p-6">
-              <div className="w-10 h-10 rounded-full bg-[#F0FDF4] flex items-center justify-center text-[#16A34A] mb-4">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <span className="text-[32px] font-bold text-[#1A1D27] leading-none block mb-1">
-                {loading ? "--" : "98%"}
-              </span>
-              <span className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest">On-Time Performance</span>
-            </div>
-          </Card>
-        </div>
-
-        {/* Right Column: Table area with Tabs */}
-        <div className="lg:col-span-9 flex min-w-0 flex-col">
-          <Card className="rounded-[16px] shadow-sm border-[#E2E8F0] bg-white flex flex-col overflow-hidden w-full h-[600px]">
+      <div>
+          <Card className="w-full gap-0 overflow-hidden rounded-[16px] border-[#E2E8F0] bg-white py-0 shadow-sm">
             
-            <Tabs defaultValue="all" value={selectedTerminal} onValueChange={setSelectedTerminal} className="w-full flex-1 flex flex-col">
+            <Tabs defaultValue="all" value={selectedTerminal} onValueChange={setSelectedTerminal} className="flex w-full flex-col">
               
               <div className="flex flex-col items-start justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8F9FB]/50 p-4 xl:flex-row xl:items-center">
-                <div className="w-full min-w-0 overflow-x-auto xl:w-auto">
+                <div className="w-full min-w-0 overflow-x-auto overflow-y-hidden xl:w-auto">
                 <TabsList className="w-max bg-transparent space-x-2">
                   {terminals.map(term => (
                     <TabsTrigger 
@@ -138,22 +118,47 @@ export default function FerrySchedulesPage() {
                 </div>
               </div>
 
-              <ScrollArea className="flex-1 w-full relative">
+              <div className="flex flex-col gap-3 border-b border-[#E2E8F0] p-4 sm:flex-row sm:items-center">
+                <label className="relative flex-1">
+                  <span className="sr-only">Search schedules</span>
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                  <input
+                    type="search"
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                    placeholder="Search terminal, destination, vessel, or time"
+                    className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-white pl-9 pr-3 text-sm text-[#1A1D27]"
+                  />
+                </label>
+                <select
+                  aria-label="Filter by destination"
+                  value={selectedDestination}
+                  onChange={e => setSelectedDestination(e.target.value)}
+                  className="h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#1A1D27]"
+                >
+                  <option value="all">All destinations</option>
+                  {destinations.map(d => <option key={d} value={d}>{d}</option>)}
+                </select>
+                <span className="text-xs text-[#5E6470]" aria-live="polite">
+                  {loading ? "Loading" : `${filteredSchedules.length} of ${schedules.length} schedules`}
+                </span>
+              </div>
+
+              <div className="w-full [&>[data-slot=table-container]]:max-h-[max(12rem,calc(100dvh-24rem))] [&>[data-slot=table-container]]:overflow-auto">
                 {loading ? (
-                  <div className="absolute inset-0 flex justify-center items-center text-[#5E6470] min-h-[300px]">
+                  <div className="flex min-h-[300px] items-center justify-center text-[#5E6470]">
                     <RefreshCw className="w-6 h-6 animate-spin mr-2" />
-                    Fetching live schedules...
+                    Loading schedules...
                   </div>
                 ) : filteredSchedules.length > 0 ? (
                   <Table>
-                    <TableHeader className="bg-white sticky top-0 z-10 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+                    <TableHeader className="sticky top-0 z-10 bg-white">
                       <TableRow className="border-b border-[#E2E8F0] hover:bg-transparent">
                         <TableHead className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest px-6 py-4">Departure</TableHead>
                         <TableHead className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest px-6 py-4">Port Cut-off</TableHead>
                         <TableHead className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest px-6 py-4">Vessel / Terminal</TableHead>
                         <TableHead className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest px-6 py-4">Destination</TableHead>
                         <TableHead className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest px-6 py-4">Capacity</TableHead>
-                        <TableHead className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest px-6 py-4 text-right">Status</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -162,12 +167,11 @@ export default function FerrySchedulesPage() {
                           
                           <TableCell className="px-6 py-4">
                             <span className="text-sm font-bold text-[#1A1D27]">{schedule.departure_time.substring(0, 5)}</span>
-                            <span className="text-[10px] text-[#5E6470] block mt-1">Boarding: -15m</span>
                           </TableCell>
                           
                           <TableCell className="px-6 py-4">
                             <Badge variant="outline" className="bg-[#FEF2F2] text-[#EF4444] border-transparent font-bold rounded-md">
-                              {schedule.cutoff_time.substring(0, 5)}
+                              {schedule.cutoff_time?.substring(0, 5) ?? "-"}
                             </Badge>
                           </TableCell>
                           
@@ -198,34 +202,28 @@ export default function FerrySchedulesPage() {
                             </Badge>
                           </TableCell>
                           
-                          <TableCell className="px-6 py-4 text-right">
-                            <Badge className="bg-[#10B981] hover:bg-[#059669] text-white font-bold px-3 py-1 rounded-md border-0 uppercase tracking-widest text-[9px]">
-                              Available
-                            </Badge>
-                          </TableCell>
 
                         </TableRow>
                       ))}
                     </TableBody>
                   </Table>
                 ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center min-h-[300px]">
+                  <div className="flex min-h-[300px] flex-col items-center justify-center p-6 text-center">
                     <div className="w-16 h-16 rounded-full bg-[#F1F5F9] flex items-center justify-center mb-4">
                       <Ship className="w-8 h-8 text-[#94A3B8]" />
                     </div>
                     <h3 className="text-lg font-semibold text-[#1A1D27] mb-1">No schedules found</h3>
                     <p className="text-sm text-[#64748B] max-w-[250px] mb-4">
-                      There are no scheduled departures for this terminal.
+                      No schedules match your search or filters.
                     </p>
-                    <Button onClick={() => setSelectedTerminal("all")} variant="outline" className="rounded-lg border-[#E2E8F0]">
-                      View All Terminals
+                    <Button onClick={resetFilters} variant="outline" className="rounded-lg border-[#E2E8F0]">
+                      Clear filters
                     </Button>
                   </div>
                 )}
-              </ScrollArea>
+              </div>
             </Tabs>
           </Card>
-        </div>
       </div>
     </div>
   );
